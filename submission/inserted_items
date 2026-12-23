@@ -1,0 +1,6 @@
+$ cd giftlink-backend && node util/import-mongo/index.js
+Connected successfully to server
+Inserted documents: 16
+
+$ docker exec giftlink-mongo mongosh --quiet giftdb --eval 'db.gifts.countDocuments()'
+16

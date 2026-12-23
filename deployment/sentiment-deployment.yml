@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentiment-analyzer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sentiment-analyzer
+  template:
+    metadata:
+      labels:
+        app: sentiment-analyzer
+    spec:
+      containers:
+        - name: sentiment-analyzer
+          # replace <namespace> with your IBM Container Registry namespace
+          image: us.icr.io/<namespace>/sentiment:latest
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentiment-analyzer
+spec:
+  selector:
+    app: sentiment-analyzer
+  ports:
+    - port: 3000
+      targetPort: 3000
